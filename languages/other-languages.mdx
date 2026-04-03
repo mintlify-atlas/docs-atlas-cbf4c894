@@ -1,0 +1,215 @@
+---
+title: "Other languages"
+description: "Rainbow Brackets support for Python, Rust, Go, Dart, C++, C#, and more."
+---
+
+Rainbow Brackets supports a wide range of languages beyond the JVM and web ecosystems. This page covers Python, Rust, Go, Dart, C++, C#, F#, YAML, Bash, SQL, and more.
+
+## Python
+
+Python has free rainbow bracket colorization and rainbow variables. Indent guide highlighting and scope highlighting require Premium — this is particularly relevant for Python since it uses indentation as its primary structure rather than braces.
+
+Python also has a language-specific free feature: **keyword highlighting**, which colorizes Python keywords (`if`, `for`, `def`, `class`, etc.) for improved readability.
+
+```python
+def process_data(items, threshold=10):
+    results = [
+        {"value": item, "doubled": item * 2}
+        for item in items
+        if item > threshold
+    ]
+    return sorted(
+        results,
+        key=lambda x: x["doubled"],
+        reverse=True
+    )
+```
+
+<Info>
+  Premium indent guide highlighting is especially valuable in Python because indentation defines scope. The "only current indent guide" and "all indent guide related" Premium modes make the active scope visually clear.
+</Info>
+
+## Rust
+
+Rust has full free support: rainbow brackets, indent guide highlighting, scope highlighting, and rainbow variables. All four features are available at no cost.
+
+```rust
+fn process_items(items: Vec<Item>) -> Vec<Result<Output, Error>> {
+    items
+        .iter()
+        .filter(|item| item.is_valid())
+        .map(|item| {
+            match item.transform() {
+                Ok(output) => Ok(output),
+                Err(e) => Err(e),
+            }
+        })
+        .collect()
+}
+```
+
+## Go
+
+Go has full free support for rainbow brackets, indent guides, scope highlighting, and rainbow variables.
+
+```go
+func processItems(items []Item) ([]Output, error) {
+    results := make([]Output, 0, len(items))
+    for _, item := range items {
+        if output, err := item.Transform(); err != nil {
+            return nil, fmt.Errorf("failed to transform %s: %w", item.ID, err)
+        } else {
+            results = append(results, output)
+        }
+    }
+    return results, nil
+}
+```
+
+## Dart
+
+Dart has free bracket colorization, indent guide highlighting, and scope highlighting. Rainbow variables for Dart require Premium.
+
+The `DartBracePairProvider` adds `<` / `>` as an extra brace pair for Dart generics, so type parameters like `Map<String, List<int>>` are colorized at each nesting level.
+
+```dart
+Future<List<Result>> fetchAndProcess(List<String> ids) async {
+  final results = await Future.wait(
+    ids.map((id) async {
+      final data = await repository.fetch(id);
+      return data.transform();
+    }),
+  );
+  return results.where((r) => r.isValid).toList();
+}
+```
+
+## C++ (CLion Classic)
+
+C++ in CLion Classic has full free support for all four features: rainbow brackets, indent guide highlighting, scope highlighting, and rainbow variables. No Premium subscription is required.
+
+```cpp
+template<typename T>
+std::vector<T> filterAndTransform(
+    const std::vector<T>& input,
+    std::function<bool(const T&)> predicate,
+    std::function<T(const T&)> transform) {
+    std::vector<T> result;
+    for (const auto& item : input) {
+        if (predicate(item)) {
+            result.push_back(transform(item));
+        }
+    }
+    return result;
+}
+```
+
+## C++ (CLion Nova / IntelliJ 2025.3+)
+
+C++ support in **CLion Nova** and **IntelliJ 2025.3+** (which uses the Nova backend) requires the **Premium** version. All four features — brackets, indent guides, scope highlighting, and rainbow variables — are Premium-only in this environment.
+
+<Warning>
+  The free Lite version does not include C++ support for CLion Nova or IntelliJ 2025.3+. If you are using CLion Classic, full free support is available.
+</Warning>
+
+## C# (Rider / RiderFlow)
+
+C# support in **Rider** and **RiderFlow** is entirely Premium. This includes rainbow bracket colorization, scope highlighting, and rainbow variables. Indent guide highlighting is free for C# files.
+
+In addition to standard C# files, the C# Premium feature set covers:
+
+- `.shader` files
+- `.cginc` files
+- `.hlsl` files
+- `.cshtml` (Razor Pages)
+- GDScript files
+
+```csharp
+public async Task<IEnumerable<Result>> ProcessAsync(
+    IEnumerable<Item> items,
+    CancellationToken cancellationToken)
+{
+    var tasks = items.Select(async item =>
+    {
+        var data = await _repository.GetAsync(item.Id, cancellationToken);
+        return new Result
+        {
+            Id = item.Id,
+            Value = data.Transform()
+        };
+    });
+    return await Task.WhenAll(tasks);
+}
+```
+
+<Note>
+  C# support is not included in Rainbow Brackets Lite. Upgrade to the Premium version at [plugins.jetbrains.com/plugin/10080](https://plugins.jetbrains.com/plugin/10080-rainbow-brackets/pricing#tabs) to enable it.
+</Note>
+
+## F#
+
+F# support requires Premium for both bracket colorization and rainbow variables. Indent guide highlighting is also Premium for F#. Scope highlighting is not applicable.
+
+```fsharp
+let processItems items =
+    items
+    |> List.filter (fun item -> item.IsValid)
+    |> List.map (fun item ->
+        { Id = item.Id
+          Value = item.Value * 2 })
+```
+
+## YAML
+
+YAML has free bracket colorization and scope highlighting. Indent guide highlighting requires Premium. **Tag name highlighting** is free for YAML, assigning colors to YAML keys based on nesting depth.
+
+```yaml
+services:
+  web:
+    image: nginx:latest
+    ports:
+      - "80:80"
+    volumes:
+      - ./html:/usr/share/nginx/html
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: myapp
+      POSTGRES_USER: user
+```
+
+<Tip>
+  To disable tag name rainbowification for YAML specifically, follow the instructions in the [Rainbow Brackets GitHub discussions](https://github.com/izhangzhihao/intellij-rainbow-brackets/discussions/2639#discussioncomment-6106439).
+</Tip>
+
+## Bash / Shell
+
+Bash and shell scripts are supported through `SHBracePairProvider`. Rainbow bracket colorization is applied to `{}`, `[]`, and `()` in shell scripts.
+
+```bash
+process_files() {
+    local dir="${1:-.}"
+    for file in "${dir}"/*.txt; do
+        if [[ -f "${file}" ]]; then
+            while IFS= read -r line; do
+                echo "${line}"
+            done < "${file}"
+        fi
+    done
+}
+```
+
+## SQL
+
+SQL is supported for bracket colorization. Nested function calls and subqueries receive distinct bracket colors.
+
+```sql
+SELECT
+    u.name,
+    (SELECT COUNT(*) FROM orders o WHERE o.user_id = u.id) AS order_count
+FROM users u
+WHERE u.created_at > (
+    SELECT MAX(created_at) FROM users WHERE region = 'EU'
+)
+ORDER BY order_count DESC;
+```

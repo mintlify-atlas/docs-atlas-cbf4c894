@@ -1,0 +1,81 @@
+---
+title: "Lite vs Premium"
+description: "Compare the free open-source Lite edition with the paid Premium edition."
+---
+
+Rainbow Brackets is available in two editions. The **Lite** edition is free, open-source, and covers all core bracket colorization features. The **Premium** edition adds advanced language support, indent modes, and color customization options for users who need them.
+
+## Rainbow Brackets Lite (plugin ID 20710)
+
+Rainbow Brackets Lite is the fully free, open-source edition of the plugin hosted in this GitHub repository. It includes:
+
+- All core rainbow bracket colorization
+- Basic indent guide highlighting (only selected indent guide)
+- Basic scope highlighting
+- Rainbow variables for most supported languages
+
+You can download it at [plugins.jetbrains.com/plugin/20710](https://plugins.jetbrains.com/plugin/20710).
+
+## Rainbow Brackets Premium (plugin ID 10080)
+
+Rainbow Brackets Premium is the paid edition. It includes everything in Lite, plus:
+
+- C# bracket, scope, and variable support (Rider, including `.shader`, `.cginc`, `.hlsl`, `.cshtml`, GDScript, and more)
+- C++ support in CLion Nova and IntelliJ 2025.3+
+- F# bracket and variable support
+- Premium indent guide modes: **Focus mode**, **Only current indent guide**, and **All indent guide related**
+- Python and YAML premium indent and scope features
+- Advanced color generator options (hue and luminosity controls)
+- Color generator for rainbow variables
+- Show and save generated colors
+- Configure up to 10 colors in the settings panel
+- Scala braceless indent support
+
+Pricing and purchase options are available at [plugins.jetbrains.com/plugin/10080-rainbow-brackets/pricing#tabs](https://plugins.jetbrains.com/plugin/10080-rainbow-brackets/pricing#tabs).
+
+## Feature comparison
+
+| Feature | Lite | Premium |
+|---|---|---|
+| Rainbow brackets (Java, Kotlin, Scala, Python, JS/TS, Go, Rust...) | ✅ | ✅ |
+| Indent guide highlighting (basic) | ✅ | ✅ |
+| Scope highlighting (basic) | ✅ | ✅ |
+| Rainbow variables (most languages) | ✅ | ✅ |
+| C# bracket/scope/variable support | ❌ | ✅ |
+| C++ (CLion Nova) support | ❌ | ✅ |
+| F# support | ❌ | ✅ |
+| Focus mode indent | ❌ | ✅ |
+| Only current indent guide | ❌ | ✅ |
+| All indent guide related | ❌ | ✅ |
+| Python/YAML premium indent | ❌ | ✅ |
+| Advanced color generator options | ❌ | ✅ |
+| Color generator for variables | ❌ | ✅ |
+| Up to 10 configurable colors | ❌ | ✅ |
+| Scala braceless indent | ❌ | ✅ |
+
+## Get the plugin
+
+<CardGroup cols={2}>
+  <Card
+    title="Rainbow Brackets Lite"
+    icon="box-open"
+    href="https://plugins.jetbrains.com/plugin/20710"
+  >
+    Free and open-source. Includes all core rainbow bracket features.
+  </Card>
+  <Card
+    title="Rainbow Brackets Premium"
+    icon="star"
+    href="https://plugins.jetbrains.com/plugin/10080-rainbow-brackets/pricing#tabs"
+  >
+    Paid edition with C#, C++, F#, advanced indent modes, and color generator options.
+  </Card>
+</CardGroup>
+
+<Note>
+  Lite and Premium are listed as incompatible in the plugin manifest (`plugin.xml`). Installing both at the same time is not supported — you do not need to uninstall Lite before installing Premium, as the IDE will handle the conflict automatically.
+</Note>
+
+<Tip>
+  You can support the project in several ways: star the [GitHub repository](https://github.com/izhangzhihao/intellij-rainbow-brackets), rate the plugin on the JetBrains Marketplace, buy a Premium license, or [buy the author a coffee](https://buymeacoffee.com/rainbowbrackets).
+</Tip>

@@ -1,0 +1,67 @@
+---
+title: "Color customization"
+description: "Customize rainbow colors for brackets and variables using the color scheme editor or color generator."
+---
+
+Rainbow Brackets gives you two ways to customize the colors used for bracket and variable highlighting. You can edit colors directly in the IDE color scheme editor, or let the plugin auto-generate a harmonious palette with the color generator.
+
+<Note>
+  If you configure more colors than are defined in your active color scheme, the color generator automatically fills in the remaining slots. This means you can freely set `numberOfColors` higher than 5 without manually defining every color.
+</Note>
+
+<Tabs>
+  <Tab title="Color scheme editor">
+    ## Color scheme editor
+
+    Open the color scheme editor at **Settings/Preferences** > **Editor** > **Color Scheme** > **Rainbow Brackets**.
+
+    The editor lists each bracket type (round, square, squiggly, angle) with a separate entry per nesting level. You can set the foreground color, bold, and italic for each level independently.
+
+    This approach works with any IDE color theme. Changes are saved to your active color scheme and persist across restarts.
+
+    ### Built-in color schemes
+
+    The plugin ships with two built-in schemes:
+
+    - **Default** — designed for light themes
+    - **Darcula** — designed for JetBrains' dark Darcula theme
+
+    Both built-in schemes define up to **10 colors** per bracket type. If you switch to a custom scheme that defines fewer colors, the color generator fills in the gap for any additional nesting levels.
+
+    The built-in scheme files are:
+
+    - `colorSchemes/rainbow-color-default.xml`
+    - `colorSchemes/rainbow-color-default-darcula.xml`
+  </Tab>
+  <Tab title="Color generator">
+    ## Color generator
+
+    <Note>
+      The color generator is a **Premium** feature. It is not available in the Lite edition.
+    </Note>
+
+    Enable the color generator at **Settings/Preferences** > **Rainbow Brackets** > **Color** > **Use color generator**.
+
+    When active, Rainbow Brackets auto-generates a set of harmonious colors based on your configured options. This is useful if you want a fresh palette without manually picking each color.
+
+    ### Advanced options (Premium)
+
+    <AccordionGroup>
+      <Accordion title="hue">
+        Controls the hue of the generated colors. You can pass:
+
+        - A color name: `red`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, or `monochrome`
+        - A hex color string such as `#00FFFF` — the generator extracts the hue from the hex value and uses it to produce the palette
+
+        **Example:** Setting `hue` to `blue` produces a palette of blue-family colors across nesting levels.
+      </Accordion>
+      <Accordion title="luminosity">
+        Controls the brightness of the generated colors. Accepted values:
+
+        - `bright` — vivid, saturated colors
+        - `light` — pastel-style colors suited for dark backgrounds
+        - `dark` — muted colors suited for light backgrounds
+      </Accordion>
+    </AccordionGroup>
+  </Tab>
+</Tabs>

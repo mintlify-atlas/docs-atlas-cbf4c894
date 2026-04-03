@@ -1,0 +1,60 @@
+---
+title: "Installation"
+description: "Install Rainbow Brackets from the JetBrains Marketplace in your IDE."
+---
+
+You can install Rainbow Brackets directly from within any JetBrains IDE using the built-in plugin Marketplace, or via the embeddable install button on the JetBrains website.
+
+## Install from the IDE Marketplace
+
+<Steps>
+  <Step title="Open Settings">
+    Open the Settings (or Preferences) dialog:
+
+    - **Windows/Linux:** <kbd>File</kbd> > <kbd>Settings</kbd>, or press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd>
+    - **Mac:** <kbd>IntelliJ IDEA</kbd> > <kbd>Preferences</kbd>, or press <kbd>Cmd</kbd>+<kbd>,</kbd>
+  </Step>
+  <Step title="Navigate to the Plugins section">
+    In the left sidebar, select **Plugins**, then click the **Marketplace** tab at the top of the panel.
+  </Step>
+  <Step title="Search for Rainbow Brackets">
+    Type `Rainbow Brackets` in the search box. Two results may appear:
+
+    - **Rainbow Brackets** — the Premium plugin (plugin ID `10080`)
+    - **Rainbow Brackets Lite - Free and OpenSource** — the free edition (plugin ID `20710`)
+
+    Select the edition you want and click **Install**.
+  </Step>
+  <Step title="Restart the IDE">
+    After installation completes, click **Restart IDE** to activate the plugin.
+  </Step>
+</Steps>
+
+<Tip>
+  The IDE must be restarted after installation for Rainbow Brackets to become active. The plugin is declared with `require-restart="true"` and will not load until the IDE is fully restarted.
+</Tip>
+
+## Install via the embeddable button
+
+You can also install the Premium plugin directly from the JetBrains website. Click the button below, and your IDE will open a prompt to install:
+
+[Install Rainbow Brackets](https://plugins.jetbrains.com/embeddable/install/10080)
+
+This method installs the Premium edition (plugin ID `10080`). To install the Lite edition instead, visit the Marketplace page directly in your browser and click **Get** there.
+
+<Note>
+  The **Lite** edition is completely free and open-source. It covers bracket colorization, basic indent guide highlighting, scope highlighting, and rainbow variables for most supported languages. You can find it at [plugins.jetbrains.com/plugin/20710](https://plugins.jetbrains.com/plugin/20710).
+</Note>
+
+## Lite vs Premium
+
+| | Lite (free, plugin ID `20710`) | Premium (plugin ID `10080`) |
+|---|---|---|
+| Open-source | ✅ | ❌ |
+| Rainbow brackets (most languages) | ✅ | ✅ |
+| C# and C++ support in Rider | ❌ | ✅ |
+| Premium indent guide modes | ❌ | ✅ |
+| Advanced color generator | ❌ | ✅ |
+| Up to 10 configurable colors | ❌ | ✅ |
+
+See [Compatibility](/compatibility) for the full list of supported IDEs and languages.

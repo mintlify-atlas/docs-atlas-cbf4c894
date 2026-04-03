@@ -1,0 +1,79 @@
+---
+title: "Rainbow Brackets"
+description: "Colorize matching brackets by nesting level for easier code navigation."
+---
+
+Rainbow Brackets assigns a unique color to each bracket pair based on its nesting depth. As you go deeper into nested code, the color cycles through the configured palette — making it immediately obvious which brackets belong together.
+
+## How it works
+
+The plugin traverses the PSI (Program Structure Interface) tree and counts bracket nesting levels for each bracket token. Each level maps to a color from the palette. When the nesting depth exceeds the number of configured colors, the colors cycle back to the start.
+
+## Supported bracket types
+
+The plugin colorizes four bracket types independently:
+
+| Type | Characters | Setting key |
+|---|---|---|
+| Round brackets | `( )` | Round Brackets |
+| Square brackets | `[ ]` | Square Brackets |
+| Squiggly brackets | `{ }` | Squiggly Brackets |
+| Angle brackets | `< >` | Angle Brackets |
+
+Each bracket type can be independently enabled or disabled in **Settings > Other Settings > Rainbow Brackets**.
+
+## Example
+
+The following Kotlin snippet shows how each nesting level gets a distinct color:
+
+```kotlin
+event.throwable?.let { throwable ->
+    IdeErrorsDialog.findPluginId(throwable)?.let { pluginId ->
+        PluginManager.getPlugin(pluginId)?.let { ideaPluginDescriptor ->
+            if (!ideaPluginDescriptor.isBundled) {
+                bean.pluginName = ideaPluginDescriptor.name
+                bean.pluginVersion = ideaPluginDescriptor.version
+            }
+        }
+    }
+}
+```
+
+Each `{` / `}` pair receives a different color — level 1, level 2, level 3 — cycling through your palette so the nesting depth is immediately visible.
+
+## JSX support
+
+JSX embeds HTML-like syntax inside JavaScript and TypeScript files. IntelliJ's built-in `HTML_CODE` color scheme property normally takes precedence over third-party highlighters, which would prevent rainbow colors from appearing in JSX.
+
+To work around this, the plugin automatically overrides the `HTML_CODE` color scheme property so its rainbow colors apply correctly inside JSX expressions:
+
+```javascript
+var html = '<div><div><div>Hello</div></div></div>';
+```
+
+You can disable this behavior in **Settings > Other Settings > Rainbow Brackets > Language Specific > Rainbowify JSX**.
+
+## Kotlin function literal braces and arrow
+
+Kotlin lambda expressions use the `KOTLIN_FUNCTION_LITERAL_BRACES_AND_ARROW` color scheme property, which the Kotlin plugin applies before Rainbow Brackets can. Without an override, nested lambdas would all appear in the same color.
+
+The plugin automatically overrides this property so that nested Kotlin function literals are colorized correctly:
+
+```kotlin
+event.throwable?.let { throwable ->
+    IdeErrorsDialog.findPluginId(throwable)?.let { pluginId ->
+        PluginManager.getPlugin(pluginId)?.let { ideaPluginDescriptor ->
+            if (!ideaPluginDescriptor.isBundled) {
+                bean.pluginName = ideaPluginDescriptor.name
+                bean.pluginVersion = ideaPluginDescriptor.version
+            }
+        }
+    }
+}
+```
+
+To disable this override, go to **Settings > Other Settings > Rainbow Brackets > Language Specific > Rainbowify Kotlin function literal braces and arrow**.
+
+<Tip>
+  To customize which colors are used for each bracket level, see [Settings](/configuration/settings).
+</Tip>

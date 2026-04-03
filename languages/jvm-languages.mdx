@@ -1,0 +1,101 @@
+---
+title: "JVM languages"
+description: "Rainbow Brackets support for Java, Kotlin, Scala, Groovy, and Clojure."
+---
+
+Rainbow Brackets provides full free support for JVM languages. All features — bracket colorization, indent guide highlighting, scope highlighting, and rainbow variables — are available at no cost for Java, Kotlin, Scala, Groovy, and Clojure.
+
+## Java
+
+Java has full free support across all four features: rainbow brackets, indent guide highlighting, scope highlighting, and rainbow variables.
+
+```java
+public class Example {
+    public static void main(String[] args) {
+        List<String> items = Arrays.asList("a", "b", "c");
+        items.stream()
+            .filter(s -> s.startsWith("a"))
+            .forEach(s -> System.out.println(s));
+    }
+}
+```
+
+Each nesting level — class body, method body, lambda expression — receives a distinct bracket color, making the structure immediately visible.
+
+## Kotlin
+
+Kotlin has full free support for rainbow brackets, indent guides, scope highlighting, and rainbow variables. It also has a language-specific feature: **function literal braces and arrow highlighting**.
+
+### Function literal braces and arrow
+
+Deeply nested Kotlin lambdas can be hard to track because the Kotlin plugin's built-in highlighting overrides rainbow colors. Rainbow Brackets automatically overrides the `KOTLIN_FUNCTION_LITERAL_BRACES_AND_ARROW` color scheme property to ensure each lambda level stays colorized.
+
+```kotlin
+event.throwable?.let { throwable ->
+    IdeErrorsDialog.findPluginId(throwable)?.let { pluginId ->
+        PluginManager.getPlugin(pluginId)?.let { ideaPluginDescriptor ->
+            if (!ideaPluginDescriptor.isBundled) {
+                bean.pluginName = ideaPluginDescriptor.name
+                bean.pluginVersion = ideaPluginDescriptor.version
+            }
+        }
+    }
+}
+```
+
+Each `let` lambda receives a progressively different bracket color, making it easy to match the opening and closing braces of each level.
+
+<Tip>
+  You can disable this override in **Settings → Other Settings → Rainbow Brackets → Language Specific → Rainbowify Kotlin function literal braces and arrow**.
+</Tip>
+
+### Additional brace pairs
+
+The `KotlinBracePairProvider` adds `<` / `>` as a rainbow brace pair for Kotlin generics, on top of the standard `()`, `[]`, and `{}` pairs.
+
+## Scala
+
+Scala has full free support for rainbow brackets, indent guides, scope highlighting, and rainbow variables. For projects using **braceless syntax** (indentation-based scoping introduced in Scala 3), a Premium indent highlighting option is available that correctly handles the braceless style.
+
+```scala
+object Example extends App {
+  val numbers = List(1, 2, 3, 4, 5)
+  val result = numbers
+    .filter(n => n % 2 == 0)
+    .map(n => n * n)
+  println(result)
+}
+```
+
+<Info>
+  The braceless indent style option for Scala requires the Premium version. Standard brace-based Scala is fully supported for free.
+</Info>
+
+## Groovy
+
+Groovy has full free support for rainbow brackets, indent guide highlighting, scope highlighting, and rainbow variables.
+
+```groovy
+def greet(String name) {
+    def messages = ["Hello", "Hi", "Hey"]
+    messages.each { msg ->
+        println("${msg}, ${name}!")
+    }
+}
+```
+
+## Clojure
+
+Clojure has full free support for rainbow brackets. Because Clojure relies heavily on deeply nested parentheses, rainbow colorization is especially useful for tracking expression structure at a glance.
+
+```clojure
+(defn process-items [items]
+  (map (fn [item]
+         (let [value (:value item)
+               result (* value 2)]
+           {:original item
+            :doubled result}))
+       items))
+```
+
+Each nested pair of `()` receives its own color level, making it straightforward to match opening and closing delimiters across multiple lines.

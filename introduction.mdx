@@ -1,0 +1,63 @@
+---
+title: "Introduction"
+description: "Rainbow Brackets adds colorful, level-based bracket highlighting to IntelliJ-based IDEs, making nested code easier to read at a glance."
+---
+
+Rainbow Brackets is a JetBrains IDE plugin that colorizes matching brackets, indent guides, variables, and code scopes with a rainbow of colors based on nesting depth. It supports 20+ programming languages and works across the full JetBrains product family — from IntelliJ IDEA and Android Studio to Fleet.
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Install Rainbow Brackets from the JetBrains Marketplace in seconds
+  </Card>
+  <Card title="Compatibility" icon="check-circle" href="/compatibility">
+    See which IDEs and languages are supported
+  </Card>
+  <Card title="Features" icon="sparkles" href="/features/rainbow-brackets">
+    Explore bracket colorization, indent guides, scope highlighting, and more
+  </Card>
+  <Card title="Configuration" icon="sliders" href="/configuration/settings">
+    Customize colors, bracket types, and language-specific behavior
+  </Card>
+</CardGroup>
+
+## What Rainbow Brackets does
+
+Rainbow Brackets assigns a distinct color to each nesting level of brackets, making it easy to visually track matching pairs in deeply nested code.
+
+```kotlin
+event.throwable?.let { throwable ->          // level 1 — color 1
+    IdeErrorsDialog.findPluginId(throwable)?.let { pluginId ->  // level 2 — color 2
+        PluginManager.getPlugin(pluginId)?.let { ideaPluginDescriptor ->  // level 3 — color 3
+            if (!ideaPluginDescriptor.isBundled) {
+                bean.pluginName = ideaPluginDescriptor.name
+                bean.pluginVersion = ideaPluginDescriptor.version
+            }
+        }
+    }
+}
+```
+
+Beyond bracket coloring, the plugin also provides:
+
+- **Indent guide highlighting** — highlight the indentation level your cursor is in
+- **Scope highlighting** — click to visually dim everything outside the current scope
+- **Rainbow variables** — assign unique colors to variable names for quick identification
+
+## Free and Premium
+
+Rainbow Brackets is available in two editions:
+
+| Feature | Lite (Free) | Premium |
+|---|---|---|
+| Rainbow brackets (most languages) | ✅ | ✅ |
+| Indent guide highlighting (basic) | ✅ | ✅ |
+| Scope highlighting (basic) | ✅ | ✅ |
+| Rainbow variables | ✅ | ✅ |
+| C# / Rider C++ support | ❌ | ✅ |
+| Premium indent modes | ❌ | ✅ |
+| Advanced color generator | ❌ | ✅ |
+| Up to 10 configurable colors | ❌ | ✅ |
+
+<Info>
+  The open-source **Lite** version is available on [GitHub](https://github.com/izhangzhihao/intellij-rainbow-brackets) and the [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/20710). The **Premium** version is available at [plugins.jetbrains.com/plugin/10080](https://plugins.jetbrains.com/plugin/10080-rainbow-brackets/pricing#tabs).
+</Info>

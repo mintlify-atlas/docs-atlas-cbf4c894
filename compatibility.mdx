@@ -1,0 +1,112 @@
+---
+title: "Compatibility"
+description: "Supported IDEs, platforms, and minimum version requirements for Rainbow Brackets."
+---
+
+## Platform requirements
+
+Rainbow Brackets requires **IntelliJ platform build 223 or later** (corresponding to IDE version 2022.3+). This applies to both the Lite and Premium editions.
+
+The `since-build` constraint is declared in the plugin manifest:
+
+```xml plugin.xml
+<idea-version since-build="223"/>
+```
+
+If your IDE is older than version 2022.3, you will need to upgrade before installing the plugin.
+
+## Supported IDEs
+
+Rainbow Brackets works across the full JetBrains product family, as well as Android Studio, HUAWEI DevEco Studio, and Fleet.
+
+<CardGroup cols={2}>
+  <Card title="IntelliJ IDEA" icon="java" href="https://www.jetbrains.com/idea/">
+    Ultimate, Community, and Educational editions — full support for Java, Kotlin, Scala, and more.
+  </Card>
+  <Card title="PyCharm" icon="python" href="https://www.jetbrains.com/pycharm/">
+    Professional, Community, and Educational editions — including Python-specific indent and keyword highlighting.
+  </Card>
+  <Card title="WebStorm" icon="js" href="https://www.jetbrains.com/webstorm/">
+    Full support for JavaScript, TypeScript, Vue.js, and JSX.
+  </Card>
+  <Card title="PhpStorm" icon="php" href="https://www.jetbrains.com/phpstorm/">
+    PHP support with bracket colorization and indent highlighting.
+  </Card>
+  <Card title="RubyMine" icon="gem" href="https://www.jetbrains.com/ruby/">
+    Ruby support with rainbow brackets and scope highlighting.
+  </Card>
+  <Card title="CLion" icon="c" href="https://www.jetbrains.com/clion/">
+    C++ (CLion Classic) fully supported for free. CLion Nova (new language engine) requires Premium.
+  </Card>
+  <Card title="Rider" icon="microsoft" href="https://www.jetbrains.com/rider/">
+    C# and C++ (via CLion Nova/Rider) features require the Premium edition.
+  </Card>
+  <Card title="DataGrip" icon="database" href="https://www.jetbrains.com/datagrip/">
+    SQL bracket colorization and indent guide highlighting.
+  </Card>
+  <Card title="GoLand" icon="globe" href="https://www.jetbrains.com/go/">
+    Full Go support — rainbow brackets, indent guides, scope highlighting, and rainbow variables.
+  </Card>
+  <Card title="RustRover" icon="rust" href="https://www.jetbrains.com/rust/">
+    Full Rust support across all core features.
+  </Card>
+  <Card title="Android Studio" icon="android" href="https://developer.android.com/studio">
+    Supported — Android Studio is built on the IntelliJ platform.
+  </Card>
+  <Card title="HUAWEI DevEco Studio" icon="code" href="https://developer.huawei.com/consumer/en/deveco-studio/">
+    Supported for HarmonyOS app development.
+  </Card>
+  <Card title="AppCode" icon="apple" href="https://www.jetbrains.com/objc/">
+    Objective-C support with rainbow brackets.
+  </Card>
+  <Card title="DataSpell" icon="chart-bar" href="https://www.jetbrains.com/dataspell/">
+    Supported for data science workflows.
+  </Card>
+  <Card title="Aqua" icon="flask" href="https://www.jetbrains.com/aqua/">
+    Test automation IDE — fully supported.
+  </Card>
+  <Card title="MPS" icon="layers" href="https://www.jetbrains.com/mps/">
+    Language workbench — supported via the IntelliJ platform.
+  </Card>
+  <Card title="Fleet" icon="bolt" href="https://www.jetbrains.com/fleet/">
+    JetBrains' next-generation editor — supported via a dedicated Fleet plugin.
+  </Card>
+  <Card title="Writerside" icon="book" href="https://www.jetbrains.com/writerside/">
+    Technical documentation IDE — fully supported.
+  </Card>
+  <Card title="Code With Me (Host)" icon="users" href="https://www.jetbrains.com/code-with-me/">
+    Collaborative editing — supported on the host side.
+  </Card>
+</CardGroup>
+
+## Language compatibility
+
+Rainbow Brackets supports 20+ languages. The features available per language vary between the Lite (free) and Premium editions.
+
+| Language | Rainbow brackets | Indent guides | Scope highlighting | Rainbow variables |
+|---|---|---|---|---|
+| Java | ✅ Free | ✅ Free | ✅ Free | ✅ Free |
+| Kotlin | ✅ Free | ✅ Free | ✅ Free | ✅ Free |
+| Scala | ✅ Free | ✅ Free (✨ Premium for braceless style) | ✅ Free | ✅ Free |
+| Python | ✅ Free | ✨ Premium | ✨ Premium | ✅ Free |
+| JavaScript / TypeScript | ✅ Free | ✅ Free | ✅ Free | ✅ Free |
+| HTML / XML | ✅ Free | ✅ Free | ✨ Premium | ✅ Free |
+| Vue.js | ✅ Free | ✅ Free | ✨ Premium | — |
+| C# | ✨ Premium | ✅ Free | ✨ Premium | ✨ Premium |
+| F# | ✨ Premium | ✨ Premium | — | ✨ Premium |
+| C++ (CLion Classic) | ✅ Free | ✅ Free | ✅ Free | ✅ Free |
+| C++ (CLion Nova / IntelliJ 2025.3+) | ✨ Premium | ✨ Premium | ✨ Premium | ✨ Premium |
+| YAML | ✅ Free | ✨ Premium | ✅ Free | ✅ Free |
+| Dart | ✅ Free | ✅ Free | ✅ Free | ✨ Premium |
+| Rust | ✅ Free | ✅ Free | ✅ Free | ✅ Free |
+| Go | ✅ Free | ✅ Free | ✅ Free | ✅ Free |
+| Pug / Jade | ✅ Free | ✨ Premium | — | — |
+| Jinja2 | ✨ Premium | ✨ Premium | — | — |
+
+Additional supported languages include Haskell, Agda, Erlang, Groovy, Ruby, Elixir, Objective-C, PHP, SQL, Apex, Bash, C# Razor Pages, GLSL, Go Template, Solidity, MDX, FreeMarker, GDScript, Svelte, and more.
+
+<Note>
+  C# and C++ (CLion Nova / Rider) bracket colorization, scope highlighting, and rainbow variables are **Premium-only** features. The Lite version does not include them. Upgrade to Premium for full C# and Rider C++ support.
+</Note>
+
+For a detailed language-by-language breakdown of all features, see [Language support overview](/languages/overview).

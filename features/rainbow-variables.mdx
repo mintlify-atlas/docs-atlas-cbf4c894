@@ -1,0 +1,42 @@
+---
+title: "Rainbow variables"
+description: "Assign distinct colors to variable names for quick visual identification."
+---
+
+Rainbow variables assigns a unique color to each variable name within the current scope. Every occurrence of the same variable shares the same color, so you can instantly see where a variable is used without scanning for its name.
+
+This is particularly useful in functions with many local variables, or in blocks where similar-looking names are easy to confuse.
+
+## Language support
+
+Rainbow variables is available for the following languages:
+
+| Language | Availability |
+|---|---|
+| Java | Free |
+| Kotlin | Free |
+| Scala | Free |
+| Python | Free |
+| JavaScript / TypeScript | Free |
+| Go | Free |
+| Rust | Free |
+| C++ (CLion Classic) | Free |
+| YAML | Free |
+| HTML/XML | Free (tag name highlighting) |
+| C# | Premium |
+| F# | Premium |
+| Dart | Premium |
+
+Other supported languages include Haskell, Groovy, Ruby, Elixir, Objective-C, PHP, and more.
+
+<Note>
+  C#, F#, and Dart require the paid Premium version of Rainbow Brackets. A color generator for rainbow variables is also a Premium option — see [Color customization](/configuration/color-customization) for details.
+</Note>
+
+## How colors are assigned
+
+The plugin generates a color for each unique variable name in the current scope. By default, colors are drawn from the same palette as rainbow brackets. With the Premium color generator, you can configure the hue and luminosity of the generated colors independently for variables.
+
+<Tip>
+  You can configure the number of colors used for rainbow variables in [Settings](/configuration/settings). The color palette for variables uses the same rainbow palette as bracket coloring.
+</Tip>

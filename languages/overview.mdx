@@ -1,0 +1,51 @@
+---
+title: "Language support overview"
+description: "Rainbow Brackets supports 20+ programming languages with varying feature coverage."
+---
+
+Rainbow Brackets works across 20+ programming languages. Feature availability varies by language — some have full free support, others require Premium for specific capabilities, and several have language-specific extras beyond standard bracket colorization.
+
+## Features matrix
+
+| Language | Rainbow Brackets | Indent guide highlighting | Scope highlighting | Rainbow variables | Notes |
+|---|---|---|---|---|---|
+| Java | ✅ | ✅ | ✅ | ✅ | |
+| Scala | ✅ | ✅ ✨ braceless style | ✅ | ✅ | Premium indent option for braceless style |
+| Kotlin | ✅ | ✅ | ✅ | ✅ | Function literal braces and arrow highlighting |
+| Python | ✅ | ✨ Premium | ✨ Premium | ✅ | Keyword highlighting (free) |
+| JavaScript / TypeScript | ✅ | ✅ | ✅ | ✅ | JSX support |
+| HTML / XML | ✅ | ✅ | ✨ Premium | ✅ | Tag name highlighting (free, opt-in) |
+| Vue.js | ✅ | ✅ | ✨ Premium | — | |
+| C# | ✨ Premium | ✅ | ✨ Premium | ✨ Premium | Rider / RiderFlow only; includes .shader, .cginc, .hlsl, .cshtml, GDScript |
+| C++ (CLion Classic) | ✅ | ✅ | ✅ | ✅ | |
+| C++ (CLion Nova / IntelliJ 2025.3+) | ✨ Premium | ✨ Premium | ✨ Premium | ✨ Premium | Premium in Rider |
+| YAML | ✅ | ✨ Premium | ✅ | ✅ | Tag name highlighting (free) |
+| Dart | ✅ | ✅ | ✅ | ✨ Premium | |
+| Rust | ✅ | ✅ | ✅ | ✅ | |
+| Go | ✅ | ✅ | ✅ | ✅ | |
+
+**Legend:** ✅ free &nbsp;&nbsp; ✨ Premium required &nbsp;&nbsp; — not applicable
+
+<Note>
+  C# support in Rider and C++ support in CLion Nova / IntelliJ 2025.3+ require the **Premium** version. The free Lite version does not include these features.
+</Note>
+
+## Additional supported languages
+
+Beyond the languages in the matrix above, Rainbow Brackets also provides bracket colorization support for:
+
+Haskell, Agda, Erlang, Groovy, Ruby, Elixir, Objective-C, PHP, SQL, Apex, Bash, C# Razor Pages, GLSL (OpenGL Shading Language), Go Template, Solidity, MDX, FreeMarker, GDScript, Svelte, Clojure, Pug/Jade, Jinja2, and more.
+
+## Explore by language group
+
+<CardGroup cols={3}>
+  <Card title="JVM languages" icon="coffee" href="/languages/jvm-languages">
+    Java, Kotlin, Scala, Groovy, and Clojure
+  </Card>
+  <Card title="Web languages" icon="globe" href="/languages/web-languages">
+    JavaScript, TypeScript, HTML, CSS, Vue, PHP, and more
+  </Card>
+  <Card title="Other languages" icon="code" href="/languages/other-languages">
+    Python, Rust, Go, Dart, C++, C#, YAML, Bash, and more
+  </Card>
+</CardGroup>

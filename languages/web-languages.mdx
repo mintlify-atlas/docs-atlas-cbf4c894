@@ -1,0 +1,131 @@
+---
+title: "Web languages"
+description: "Rainbow Brackets support for JavaScript, TypeScript, HTML, CSS, Vue, and more."
+---
+
+Rainbow Brackets covers the full web stack. JavaScript, TypeScript, HTML, XML, Vue.js, CSS, Pug, and PHP all have bracket colorization support, with some variation in which additional features are available for each language.
+
+## JavaScript / TypeScript
+
+JavaScript and TypeScript have full free support: rainbow brackets, indent guide highlighting, scope highlighting, and rainbow variables. JSX is also supported for free.
+
+```jsx
+function App() {
+  return (
+    <div className="app">
+      <Header title="Hello" />
+      <main>
+        <p>Welcome</p>
+      </main>
+    </div>
+  );
+}
+```
+
+### JSX support
+
+When you use JSX, IntelliJ's built-in HTML highlighter can override Rainbow Brackets' colors. To work around this, the plugin automatically overrides the `HTML_CODE` color scheme property so JSX bracket pairs are reliably colorized.
+
+<Tip>
+  You can disable JSX rainbowification in **Settings → Other Settings → Rainbow Brackets → Language Specific → Rainbowify JSX**.
+</Tip>
+
+### TypeScript generics
+
+The `TSBracePairProvider` registers `<` / `>` as an additional brace pair for TypeScript, so generic type parameters like `Array<Map<string, number>>` are colorized at each nesting level.
+
+## HTML / XML
+
+HTML and XML have free bracket and indent guide highlighting. Scope highlighting requires Premium. **Tag name highlighting** (rainbowifying the tag names themselves, not just the brackets) is free and available for both HTML and XML.
+
+<Note>
+  Tag name highlighting is **off by default**. Turn it on in **Settings → Other Settings → Rainbow Brackets → Language Specific → Rainbowify tag name**.
+</Note>
+
+When tag name highlighting is enabled, each HTML element's opening and closing tag names are rendered in matching colors, making it easy to visually pair tags in deeply nested markup:
+
+```html
+<section>
+  <article>
+    <header>
+      <h1>Title</h1>
+    </header>
+    <p>Content goes here.</p>
+  </article>
+</section>
+```
+
+## Vue.js
+
+Vue.js has free bracket colorization and indent guide highlighting. Scope highlighting is a Premium feature for Vue files.
+
+```vue
+<template>
+  <div class="container">
+    <ul>
+      <li v-for="item in items" :key="item.id">
+        {{ item.name }}
+      </li>
+    </ul>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      items: []
+    }
+  }
+}
+</script>
+```
+
+## CSS / SCSS
+
+CSS and SCSS are supported for bracket colorization. Nested rule sets and media queries each receive distinct bracket colors.
+
+```scss
+.container {
+  display: flex;
+
+  .item {
+    &:hover {
+      color: red;
+    }
+  }
+}
+```
+
+## Pug / Jade
+
+Pug (formerly Jade) has free bracket colorization. Indent guide highlighting for Pug requires Premium, as Pug relies on indentation rather than braces for structure.
+
+```pug
+html
+  head
+    title My Page
+  body
+    div.container
+      ul
+        li(v-for="item in items") #{item}
+```
+
+<Info>
+  Because Pug uses significant whitespace instead of brackets, the indent guide highlighting Premium option is particularly useful for navigating deeply nested Pug templates.
+</Info>
+
+## PHP
+
+PHP bracket colorization is supported via `PHPBracePairProvider`. The provider explicitly excludes `<?php` / `?>` opening and closing tags from rainbow colorization — only the structural brackets inside PHP code (`{}`, `[]`, `()`) are colorized.
+
+```php
+function processItems(array $items): array {
+    return array_map(function($item) {
+        return [
+            'id' => $item['id'],
+            'value' => strtoupper($item['value']),
+        ];
+    }, $items);
+}
+```

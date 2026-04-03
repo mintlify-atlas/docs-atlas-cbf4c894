@@ -1,0 +1,47 @@
+---
+title: "Scope highlighting"
+description: "Visually highlight or dim code outside the current scope with a mouse shortcut."
+---
+
+Scope highlighting lets you visually mark the current code scope on demand. When triggered, the plugin applies a colored highlight to the bracket pair surrounding your cursor position, making the scope boundary immediately visible.
+
+A second action dims everything outside the current scope instead, so your eye is drawn to the code you care about.
+
+## Actions
+
+**Highlight current scope** — draws a colored box around the bracket pair at your cursor:
+
+| Platform | Shortcut |
+|---|---|
+| Windows / Linux | `Ctrl + Button3` (right-click) |
+| Mac | `Meta + Button3` (two-finger click) |
+
+**Restrain scope highlighting** — dims all code outside the current scope:
+
+| Platform | Shortcut |
+|---|---|
+| Windows / Linux | `Alt + Button3` (right-click) |
+| Mac | `Option + Button3` (two-finger click) |
+
+`Button3` means right-click on Windows and Linux, and a two-finger click (secondary click) on macOS. `Meta` is the `Command` key on macOS.
+
+## How to use scope highlighting
+
+<Steps>
+  <Step title="Position your cursor">
+    Place your cursor inside the code block you want to highlight — for example, inside a function body or a conditional block.
+  </Step>
+  <Step title="Trigger the action">
+    Hold the modifier key and right-click (or two-finger click on Mac) anywhere in the editor. The plugin identifies the innermost bracket pair surrounding your cursor and applies the highlight.
+  </Step>
+  <Step title="Review the highlighted scope">
+    The bracket pair is colorized using the rainbow color for that nesting level. For the restrain action, code outside the scope is dimmed to draw focus to the current block.
+  </Step>
+  <Step title="Dismiss the highlight">
+    Press `ESC` to remove the highlighting effect.
+  </Step>
+</Steps>
+
+<Tip>
+  The highlight persists after you release the shortcut. Press `ESC` to dismiss it when you are done reviewing the scope.
+</Tip>

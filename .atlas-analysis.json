@@ -1,0 +1,89 @@
+{
+  "projectType": "general",
+  "projectName": "Rainbow Brackets",
+  "projectDescription": "A JetBrains IDE plugin that colorizes matching brackets, indents, variables, and scopes with rainbow colors across 20+ programming languages.",
+  "theme": "palm",
+  "primaryColor": "#f32057",
+  "lightColor": "#040404",
+  "darkColor": "#ffffff",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "compatibility"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/rainbow-brackets",
+              "features/indent-highlighting",
+              "features/scope-highlighting",
+              "features/rainbow-variables"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/settings",
+              "configuration/color-customization",
+              "configuration/language-specific",
+              "configuration/config-file"
+            ]
+          },
+          {
+            "group": "Language Support",
+            "pages": [
+              "languages/overview",
+              "languages/jvm-languages",
+              "languages/web-languages",
+              "languages/other-languages"
+            ]
+          },
+          {
+            "group": "IDE Support",
+            "pages": [
+              "ide-support/fleet",
+              "ide-support/lite-vs-premium"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Rainbow colorization of brackets (round, square, squiggly, angle) by nesting level",
+    "Indent guidelines highlighting with free and premium options",
+    "Scope highlighting via mouse shortcuts",
+    "Rainbow variable colorization",
+    "Support for 20+ languages including Java, Kotlin, Scala, Python, JS/TS, HTML, C++, Go, Rust, and more",
+    "Color generator with advanced hue/luminosity controls",
+    "Configurable number of colors (up to 10)",
+    "Language-specific features (JSX support, Kotlin function literal braces, Python keyword highlighting)",
+    "Fleet IDE support",
+    "Free Lite version and paid Premium version"
+  ],
+  "publicApiSurface": [
+    "RainbowSettings.isRainbowEnabled",
+    "RainbowSettings.isEnableRainbowRoundBrackets",
+    "RainbowSettings.isEnableRainbowSquigglyBrackets",
+    "RainbowSettings.isEnableRainbowSquareBrackets",
+    "RainbowSettings.isEnableRainbowAngleBrackets",
+    "RainbowSettings.isShowRainbowIndentGuides",
+    "RainbowSettings.numberOfColors",
+    "RainbowSettings.doNOTRainbowifyBigFiles",
+    "RainbowSettings.bigFilesLinesThreshold",
+    "RainbowHighlighter.getRainbowAttributesKeys(rainbowName)",
+    "RainbowHighlighter.isRainbowEnabled(rainbowName)",
+    "RainbowHighlighter.getHighlightInfo(colorsScheme, element, level)",
+    "BracePairProvider extension point",
+    "ScopeHighlightingAction (Ctrl+Button3 / Meta+Button3)",
+    "ScopeOutsideHighlightingRestrainAction (Alt+Button3)"
+  ]
+}

@@ -1,0 +1,36 @@
+---
+title: "Fleet support"
+description: "Install and configure Rainbow Brackets in JetBrains Fleet IDE."
+---
+
+Rainbow Brackets has a dedicated Fleet plugin available on the JetBrains Marketplace. You can find it at [plugins.jetbrains.com/plugin/23759-rainbow-brackets-for-fleet](https://plugins.jetbrains.com/plugin/23759-rainbow-brackets-for-fleet).
+
+<Note>
+  The Fleet plugin is a separate plugin from the IntelliJ plugin. It is developed and distributed independently, and installing one does not install the other.
+</Note>
+
+Basic rainbow bracket coloring is available in Fleet. Not all premium features from the IntelliJ plugin are supported in the Fleet version.
+
+## Install and configure
+
+<Steps>
+  <Step title="Open the plugin section in Fleet">
+    Launch Fleet and open the plugin panel from the main menu or the sidebar.
+  </Step>
+  <Step title="Search for Rainbow Brackets and install it">
+    Type `Rainbow Brackets` in the search box and click **Install** on the result.
+  </Step>
+  <Step title="Approve the changes">
+    Fleet will prompt you to approve the plugin installation. Confirm to proceed.
+  </Step>
+  <Step title="Configure your color theme">
+    Edit your current color theme to include rainbow bracket colors, or select the built-in **Rainbow Brackets Generated** theme from the theme picker.
+  </Step>
+  <Step title="Select your color theme">
+    Choose your edited or generated color theme in Fleet's theme settings. A restart may be required for the theme to take effect.
+  </Step>
+</Steps>
+
+<Warning>
+  There is a known bug in Fleet ([FL-27542](https://youtrack.jetbrains.com/issue/FL-27542/Theme-reversion-to-default-upon-popup-opening)) where the selected theme automatically resets to the default after restarting the IDE. If your rainbow colors disappear after a restart, manually reselect your theme from the theme picker.
+</Warning>

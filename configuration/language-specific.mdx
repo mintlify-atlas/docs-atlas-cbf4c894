@@ -1,0 +1,67 @@
+---
+title: "Language-specific settings"
+description: "Fine-tune Rainbow Brackets behavior per language or file type."
+---
+
+Rainbow Brackets applies bracket coloring globally by default, but you can adjust its behavior for specific languages or file types. The settings below are found under **Settings/Preferences** > **Other Settings** > **Rainbow Brackets**.
+
+<Tip>
+  Language names and file extensions must be lowercase when entering them into any language-specific setting field.
+</Tip>
+
+## Disable for specific languages
+
+<Note>
+  The **Do NOT rainbowify these languages** option is available in the **Premium** edition. The Lite edition does not include a per-language disable list.
+</Note>
+
+To stop Rainbow Brackets from colorizing brackets in certain languages (Premium), navigate to **Settings** > **Other Settings** > **Rainbow Brackets** and enter values into the **Do NOT rainbowify these languages** field.
+
+The field accepts a comma-separated list of language names or file extensions:
+
+```
+json, markdown, md, txt
+```
+
+You can use the display name of the language (for example, `json`) or the file extension (for example, `md`). Both forms work interchangeably.
+
+## Language-specific options
+
+<AccordionGroup>
+  <Accordion title="JSX">
+    Rainbow Brackets automatically overrides the `HTML_CODE` color scheme property in JSX files. This is necessary because IntelliJ's built-in JSX highlighting would otherwise cover the plugin's rainbow colors.
+
+    If you prefer to keep the default `HTML_CODE` behavior, disable the override at:
+
+    **Settings** > **Other Settings** > **Rainbow Brackets** > **Language Specific** > **Rainbowify JSX**
+
+    Unchecking this option disables the override and restores the IDE's default JSX coloring for inline HTML strings.
+  </Accordion>
+
+  <Accordion title="Kotlin function literal braces and arrow">
+    For multi-level lambda expressions in Kotlin, Rainbow Brackets overrides the `KOTLIN_FUNCTION_LITERAL_BRACES_AND_ARROW` color scheme property. Without this override, the Kotlin plugin's built-in highlighting takes precedence and the rainbow colors are not applied to function literal braces.
+
+    Example of the code this affects:
+
+    ```kotlin
+    event.throwable?.let { throwable ->
+        IdeErrorsDialog.findPluginId(throwable)?.let { pluginId ->
+            PluginManager.getPlugin(pluginId)?.let { ideaPluginDescriptor ->
+                if (!ideaPluginDescriptor.isBundled) {
+                    bean.pluginName = ideaPluginDescriptor.name
+                    bean.pluginVersion = ideaPluginDescriptor.version
+                }
+            }
+        }
+    }
+    ```
+
+    To disable the override, go to:
+
+    **Settings** > **Other Settings** > **Rainbow Brackets** > **Language Specific** > **Rainbowify Kotlin function literal braces and arrow**
+  </Accordion>
+
+  <Accordion title="YAML tag name highlighting">
+    Rainbow Brackets colorizes YAML tag names by default. To disable this behavior, follow the instructions in the [project discussion thread](https://github.com/izhangzhihao/intellij-rainbow-brackets/discussions/2639#discussioncomment-6106439).
+  </Accordion>
+</AccordionGroup>

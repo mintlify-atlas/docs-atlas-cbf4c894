@@ -1,0 +1,41 @@
+---
+title: "Indent guide highlighting"
+description: "Highlight indent guide lines at your current nesting level."
+---
+
+Indent guide highlighting colorizes the vertical indent guide lines in your editor based on code nesting level. Instead of uniform gray lines, each indent level gets a color from the rainbow palette, making it easier to see which block of code you are reading at a glance.
+
+The feature uses the same color palette as rainbow brackets, matching the indent level color to the bracket color at that depth.
+
+## Options
+
+<Tabs>
+  <Tab title="Free">
+    **Only selected indent guide** highlights the indent guideline only when your cursor is positioned on that indent line. All other guidelines remain uncolored.
+
+    This option is available in both the Lite and Premium editions.
+
+    To enable it, go to **Settings > Other Settings > Rainbow Brackets** and select **Only selected indent guide**.
+  </Tab>
+  <Tab title="Premium">
+    The Premium edition includes three additional indent highlighting modes:
+
+    **Focus mode** dims all indent guides except the one for your current nesting level, reducing visual noise when working in deeply nested code.
+
+    **Only current indent guide** highlights the indent guide lines that correspond to the line your cursor is on, without dimming the others.
+
+    **All indent guide related** highlights every indent guide line associated with the current cursor position — not just the innermost one, but all enclosing levels at once.
+
+    <Note>
+      Focus mode, Only current indent guide, and All indent guide related require the paid Premium version of Rainbow Brackets. The Lite edition includes only the "Only selected indent guide" option.
+    </Note>
+  </Tab>
+</Tabs>
+
+## Enabling indent guide highlighting
+
+Go to **Settings > Other Settings > Rainbow Brackets** and enable **Show rainbow indent guides**. Then choose the highlighting mode that fits your workflow.
+
+<Note>
+  Indent guide highlighting respects the global **Enable Rainbow Brackets** toggle. If rainbow highlighting is disabled globally, indent guides will not be colorized regardless of this setting.
+</Note>

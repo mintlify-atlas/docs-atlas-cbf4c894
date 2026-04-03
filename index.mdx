@@ -1,97 +1,68 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Rainbow Brackets"
+description: "Colorize matching brackets, indents, variables, and scopes with rainbow colors in IntelliJ-based IDEs."
 ---
 
-## Setting up
+Rainbow Brackets is a JetBrains IDE plugin that assigns a unique color to each nesting level of brackets, indent guides, variables, and code scopes — making deeply nested code dramatically easier to read and navigate.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Install from the JetBrains Marketplace in seconds
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Compatibility" icon="check-circle" href="/compatibility">
+    See supported IDEs and programming languages
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Features" icon="sparkles" href="/features/rainbow-brackets">
+    Rainbow brackets, indent guides, scope highlighting, and more
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Configuration" icon="sliders" href="/configuration/settings">
+    Customize colors, bracket types, and language behavior
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## How it works
 
-Everything you need to create world-class documentation.
+Rainbow Brackets colorizes each nested level of brackets with a different color, cycling through your configured palette. This makes it easy to visually track which brackets match — even in deeply nested code.
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+```kotlin
+event.throwable?.let { throwable ->
+    IdeErrorsDialog.findPluginId(throwable)?.let { pluginId ->
+        PluginManager.getPlugin(pluginId)?.let { ideaPluginDescriptor ->
+            if (!ideaPluginDescriptor.isBundled) {
+                bean.pluginName = ideaPluginDescriptor.name
+                bean.pluginVersion = ideaPluginDescriptor.version
+            }
+        }
+    }
+}
+```
 
-## Need inspiration?
+## Key features
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<CardGroup cols={2}>
+  <Card title="Rainbow brackets" icon="brackets-curly" href="/features/rainbow-brackets">
+    Colorize `()`, `[]`, `{}`, and `<>` by nesting level
+  </Card>
+  <Card title="Indent guide highlighting" icon="indent" href="/features/indent-highlighting">
+    Highlight indent guidelines at your current code depth
+  </Card>
+  <Card title="Scope highlighting" icon="crosshairs" href="/features/scope-highlighting">
+    Click to highlight or dim your current code scope
+  </Card>
+  <Card title="Rainbow variables" icon="palette" href="/features/rainbow-variables">
+    Assign unique colors to variable names for easy tracking
+  </Card>
+</CardGroup>
+
+## Free and Premium editions
+
+Rainbow Brackets comes in two editions — a free open-source **Lite** version and a paid **Premium** version with additional language support and advanced features.
+
+<CardGroup cols={2}>
+  <Card title="Rainbow Brackets Lite" icon="star" href="/ide-support/lite-vs-premium">
+    Free, open-source. Covers Java, Kotlin, Python, JS/TS, Go, Rust, and more.
+  </Card>
+  <Card title="Rainbow Brackets Premium" icon="crown" href="/ide-support/lite-vs-premium">
+    Adds C#, C++ (CLion Nova), advanced color generator, premium indent modes, and more.
+  </Card>
+</CardGroup>

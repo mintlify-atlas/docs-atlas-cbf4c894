@@ -1,0 +1,67 @@
+---
+title: "Settings"
+description: "Configure Rainbow Brackets behavior from the IDE settings panel."
+---
+
+Open the settings panel at **Settings/Preferences** > **Other Settings** > **Rainbow Brackets**.
+
+All settings are persisted to `rainbow_brackets_lite.xml` in your IDE config directory. See [Config file](/configuration/config-file) for the file location on each OS.
+
+## Available settings
+
+| Setting | Default | Description |
+|---|---|---|
+| `isRainbowEnabled` | `true` | Master toggle to enable or disable all rainbow coloring |
+| `isEnableRainbowRoundBrackets` | `true` | Enable rainbow coloring for `()` |
+| `isEnableRainbowSquigglyBrackets` | `true` | Enable rainbow coloring for `{}` |
+| `isEnableRainbowSquareBrackets` | `true` | Enable rainbow coloring for `[]` |
+| `isEnableRainbowAngleBrackets` | `true` | Enable rainbow coloring for `<>` |
+| `isShowRainbowIndentGuides` | `true` | Show rainbow-colored indent guide lines |
+| `numberOfColors` | `5` | Number of colors in the cycling palette (5 to 10) |
+| `doNOTRainbowifyBigFiles` | `true` | Skip rainbow coloring for large files to preserve performance |
+| `bigFilesLinesThreshold` | `1000` | Line count at which a file is considered large |
+
+## Setting descriptions
+
+<AccordionGroup>
+  <Accordion title="Enable Rainbow Brackets">
+    The master toggle. When disabled, Rainbow Brackets stops applying any color highlighting — bracket colors, indent guides, and all other visual effects are removed. Individual bracket-type toggles below are ignored when this is off.
+
+    **Setting name:** `isRainbowEnabled` — Default: `true`
+  </Accordion>
+
+  <Accordion title="Bracket type toggles">
+    You can enable or disable rainbow coloring independently for each bracket type:
+
+    - **Round brackets** `()` — `isEnableRainbowRoundBrackets`
+    - **Squiggly brackets** `{}` — `isEnableRainbowSquigglyBrackets`
+    - **Square brackets** `[]` — `isEnableRainbowSquareBrackets`
+    - **Angle brackets** `<>` — `isEnableRainbowAngleBrackets`
+
+    All four default to `true`. Disabling a bracket type causes those brackets to render with your theme's default color instead of the rainbow palette.
+  </Accordion>
+
+  <Accordion title="Show rainbow indent guides">
+    When enabled, indent guide lines are colored using the same rainbow palette as the brackets at that nesting level. Disable this if you prefer your theme's default indent guide color.
+
+    **Setting name:** `isShowRainbowIndentGuides` — Default: `true`
+  </Accordion>
+
+  <Accordion title="Number of colors">
+    Controls how many distinct colors are in the cycling palette. The minimum is `5`. You can set this to any value, but the built-in **Default** and **Darcula** color schemes define 10 colors at most.
+
+    **Setting name:** `numberOfColors` — Default: `5`
+
+    <Tip>
+      For the built-in Default and Darcula color schemes, the maximum number of defined colors is 10. If you set `numberOfColors` higher than the number of colors defined in your active scheme, Rainbow Brackets automatically fills in the remaining colors using the color generator.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="Skip large files">
+    When enabled, Rainbow Brackets skips coloring any file that exceeds the configured line threshold. This prevents performance degradation when opening very large files.
+
+    **Setting name:** `doNOTRainbowifyBigFiles` — Default: `true`
+
+    The `bigFilesLinesThreshold` field (default: `1000`) sets the line count at which a file is considered large. The threshold input is only active when this toggle is on.
+  </Accordion>
+</AccordionGroup>

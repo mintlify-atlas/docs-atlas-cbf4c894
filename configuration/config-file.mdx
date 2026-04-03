@@ -1,0 +1,77 @@
+---
+title: "Config file"
+description: "Directly edit the XML config file for advanced Rainbow Brackets configuration."
+---
+
+Rainbow Brackets stores its settings in an XML file in your IDE's config directory. Most options are accessible through the settings UI, but editing the file directly gives you full control over every option — including values that aren't exposed in the UI.
+
+<Warning>
+  You must restart your IDE after making any manual edits to the config file. Changes are not applied until the IDE reloads the file on startup.
+</Warning>
+
+## File name
+
+| Edition | File name |
+|---|---|
+| Premium | `rainbow_brackets.xml` |
+| Lite | `rainbow_brackets_lite.xml` |
+
+## File location
+
+The config file lives in your IDE's `options` directory. The exact path depends on your operating system and whether you installed the IDE via Toolbox.
+
+<Tabs>
+  <Tab title="macOS">
+    **Standard installation:**
+
+    ```bash
+    ~/Library/Preferences/IntelliJIdea2020.2/options/rainbow_brackets_lite.xml
+    ```
+
+    **Toolbox installation:**
+
+    ```bash
+    ~/Library/ApplicationSupport/JetBrains/IntelliJIdea2020.2/options/rainbow_brackets_lite.xml
+    ```
+
+    Replace `IntelliJIdea2020.2` with the folder matching your installed IDE and version.
+  </Tab>
+  <Tab title="Linux">
+    ```bash
+    ~/.IntelliJIdea/config/options/rainbow_brackets_lite.xml
+    ```
+
+    Replace `.IntelliJIdea` with the hidden config folder for your specific IDE.
+  </Tab>
+  <Tab title="Windows">
+    ```bash
+    C:\Users\<username>\.IntelliJIdea2020.2\config\options\rainbow_brackets_lite.xml
+    ```
+
+    Replace `<username>` with your Windows user name and `IntelliJIdea2020.2` with the folder matching your IDE version.
+  </Tab>
+</Tabs>
+
+## Example config file
+
+The file uses standard IntelliJ XML persistence format. Each setting maps to a `<option>` element inside the `RainbowLiteSettings` component:
+
+```xml
+<application>
+  <component name="RainbowLiteSettings">
+    <option name="isRainbowEnabled" value="true" />
+    <option name="numberOfColors" value="5" />
+    <option name="isEnableRainbowRoundBrackets" value="true" />
+    <option name="isEnableRainbowSquigglyBrackets" value="true" />
+    <option name="isEnableRainbowSquareBrackets" value="true" />
+    <option name="isEnableRainbowAngleBrackets" value="true" />
+    <option name="isShowRainbowIndentGuides" value="true" />
+    <option name="doNOTRainbowifyBigFiles" value="true" />
+    <option name="bigFilesLinesThreshold" value="1000" />
+  </component>
+</application>
+```
+
+Options you don't include in the file fall back to their default values. You only need to add an `<option>` element when you want to override a default.
+
+For a full description of each option, see [Settings](/configuration/settings).
